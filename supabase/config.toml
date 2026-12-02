@@ -1,0 +1,7 @@
+project_id = "carretta-photo-challenge"
+
+[functions.upload-photo]
+verify_jwt = false
+
+[functions.moderate-photo]
+verify_jwt = false
