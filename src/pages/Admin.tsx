@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { Check, LogIn, LogOut, RefreshCw, ShieldCheck, X } from "lucide-react";
 import { supabase, isSupabaseConfigured } from "../lib/supabase";
 
@@ -44,7 +45,7 @@ export default function Admin() {
     <a className="back-link" href="../">← Voltar ao Photo Challenge</a>
     <div className="admin-title"><ShieldCheck/><div><span className="eyebrow">CARRETTA 2026</span><h1>Painel administrativo</h1></div></div>
     {!user ? <form onSubmit={login} className="admin-login"><p>Entre com o e-mail autorizado pela organização.</p><label>E-mail<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Senha<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="button button-gold"><LogIn size={17}/> Entrar</button>{error && <p className="feedback">{error}</p>}</form> :
-    <><div className="admin-toolbar"><p>Conectado como <b>{user}</b></p><button className="button button-outline" onClick={load}><RefreshCw size={16}/> Atualizar</button><button className="button button-outline" onClick={()=>supabase.auth.signOut()}><LogOut size={16}/> Sair</button></div>
+    <><div className="admin-toolbar"><p>Conectado como <b>{user}</b></p><button className="button button-outline" onClick={load}><RefreshCw size={16}/> Atualizar</button><button className="button button-outline" onClick={()=>supabase!.auth.signOut()}><LogOut size={16}/> Sair</button></div>
       {error && <p className="feedback">{error}</p>}
       <h2>Fotos aguardando aprovação ({photos.length})</h2>
       {photos.length === 0 ? <p className="muted">Nenhuma foto pendente no momento.</p> : <div className="moderation-grid">{photos.map(p=><article className="moderation-card" key={p.id}>{p.preview_url && <img src={p.preview_url} alt="Foto aguardando aprovação"/>}<div><b>Missão {p.challenge_number}</b><small>{new Date(p.created_at).toLocaleString("pt-BR")}</small><div className="moderation-actions"><button className="button button-approve" onClick={()=>moderate(p.id,"approve")} disabled={busy}><Check size={16}/> Aprovar</button><button className="button button-reject" onClick={()=>moderate(p.id,"reject")} disabled={busy}><X size={16}/> Recusar</button></div></div></article>)}</div>}
